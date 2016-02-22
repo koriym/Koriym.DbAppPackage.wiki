@@ -41,7 +41,7 @@ DB_PASS=
 DB_READ=
 ```
 
-スレイブDBを利用する場合は複数のサーバーリストをカンマ区切りで`DB_READ`に設定します。（例: slave2.exmapl.com,slave2.exmapl.com)
+スレイブDBを利用する場合は複数のサーバーリストをカンマ区切りで`DB_READ`に設定します。（例: slave1.example.com,slave2.example.com)
 
 データベースを作成します。（`sqlite`の場合は必要ありません）
 
@@ -84,6 +84,7 @@ class MyNewMigration extends AbstractMigration
 マイグレーションファイルの詳細はマニュアルの[Writing Migrations](http://docs.phinx.org/en/latest/migrations.html)をご覧ください。
 
 # ルーティング
+
 `GET /task/1`のWebリクエストを`Task`クラスの`onGet($id)`メソッドにルートするためにルートファイルを編集します。
 
 `var/conf/aura.route.php`
