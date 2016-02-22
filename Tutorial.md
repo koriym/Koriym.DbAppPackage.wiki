@@ -1,12 +1,13 @@
 # ToDoチュートリアル (約10分)
 
-このチュートリアルでは以下の４つのSQLファイルを使ったデータベースアクセスをWeb APIとして利用可能にします。
+
+このチュートリアルでは以下の４つのSQLファイルを使ったToDoアプリのデータベースアクセスをWeb APIとして利用可能にします。
 
 ```sql
+insert into task (title, created, completed) values(:title, :created, :completed);
 select * from task;
 select * from task where id=:id;
 update task set completed = 1 where id=:id;
-delete from task where id = :id;
 ```
 
 # インストール
@@ -31,7 +32,7 @@ What is the project name ?
 
 # データベース
 
-`.env`ファイルを設定してデータベース接続を設定します。`DB_DSN`のフォーマットは[PDO](http://php.net/manual/ja/pdo.connections.php)です。
+`.env`ファイルを設定してデータベース接続を設定します。`DB_DSN`のフォーマットは[PDO](http://php.net/manual/ja/pdo.connections.php)です。環境に合わせて適宜変更します。
 
 ```
 DB_DSN=mysql:host=localhost;dbname=task
@@ -40,7 +41,10 @@ DB_PASS=
 DB_READ=
 ```
 
-データベースを作成します。
+スレイブDBを利用する場合は複数のサーバーリストをカンマ区切りで`DB_READ`に設定します。（例: slave2.exmapl.com,slave2.exmapl.com)
+
+データベースを作成します。（`sqlite`の場合は必要ありません）
+
 
 ```
 php bin/create_db.php
@@ -79,7 +83,7 @@ class MyNewMigration extends AbstractMigration
 
 マイグレーションファイルの詳細はマニュアルの[Writing Migrations](http://docs.phinx.org/en/latest/migrations.html)をご覧ください。
 
-# ルート
+# ルーティング
 `GET /task/1`のWebリクエストを`Task`クラスの`onGet($id)`メソッドにルートするためにルートファイルを編集します。
 
 `var/conf/aura.route.php`
@@ -106,6 +110,13 @@ select * from task;
 
 ```sql
 select * from task where id=:id;
+```
+
+`var/db/sql/task_insert.sql`
+
+```
+insert into task (title, created, completed) values(:title, :created, :completed);
+
 ```
 
 `var/db/sql/task_update.sql`
