@@ -207,3 +207,5 @@ curl -i -X POST --form "title=mail" http://127.0.0.1:8080/task
 curl -i -X PATCH http://127.0.0.1:8080/task/1
 curl -i -X GET http://127.0.0.1:8080/task/1
 ```
+
+[次のTutorial #2へ](https://github.com/koriym/Koriym.DbAppPackage/wiki/Tutorial-%232)
