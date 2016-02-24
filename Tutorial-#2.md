@@ -96,3 +96,4 @@ class Task2 extends ResourceObject
 }
 
 ```
+[Tutorial](/koriym/Koriym.DbAppPackage/wiki/Tutorial)と同じアクセスをすると同じ結果になります。
