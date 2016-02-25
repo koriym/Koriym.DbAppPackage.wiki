@@ -29,11 +29,18 @@ class Task2 extends ResourceObject
      */
     public function onGet($id = null)
     {
-        $this->body = $id ?
-            $this->pdo->fetchAssoc($this->query['task_item'], ['id' => $id]) :
-            $this->pdo->fetchAssoc($this->query['task_list']);
-
-        return $this;
+        $this->select
+            ->cols([
+                'title',
+                'completed',
+                'created'
+            ])
+            ->from('task');
+        if ($id) {
+            $this->select
+                ->where('id = :id')
+                ->bindValue(['id', $id]);
+        }
     }
 
     /**
