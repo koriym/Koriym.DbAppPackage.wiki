@@ -6,8 +6,8 @@
 ```sql
 insert into task (title, created, completed) values(:title, :created, :completed);
 select * from task;
-select * from task where id=:id;
-update task set completed = 1 where id=:id;
+select * from task where id =: id;
+update task set completed = 1 where id =: id;
 ```
 
 # インストール
